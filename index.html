@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <title>Madinature, miels et produits naturels à Médine</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="fr" href="https://madinature.com/">
+<link rel="alternate" hreflang="en" href="https://madinature.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://madinature.com/">
 <link rel="canonical" href="https://madinature.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#2d4433">
@@ -117,9 +120,18 @@ footer .in{display:grid;gap:14px}footer .logo{color:var(--cream)}footer p{max-wi
 .miel,.grille,.eng{grid-template-columns:1fr}.eng{gap:20px}.duo{grid-template-columns:1fr}.us{columns:1}
 .logo{font-size:16px;letter-spacing:.1em}.hero .btn{padding:0 15px;font-size:15.5px}.autre .info{padding:20px 16px}.fmt{gap:9px}.tile{height:290px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.langue{background:var(--cream);color:#22301f;padding:7px max(5vw,18px)}
+.langue .in{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.langue p{font-size:15px}
+.choix{display:flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden;font-weight:600;font-size:16px}
+.choix a,.choix span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;text-decoration:none;color:var(--green)}
+.choix span{background:var(--green);color:var(--cream)}.choix a:hover{background:#2d443322;text-decoration:underline;text-underline-offset:4px}
+.choix svg{width:19px;height:19px;flex:none}.choix a:focus-visible{outline-offset:-5px;border-radius:999px}
+@media(max-width:620px){.langue p{display:none}.choix{width:100%}.choix a,.choix span{flex:1;justify-content:center;padding:0 10px}}
 </style>
 </head>
 <body>
+<div class="langue"><div class="in"><p lang="en">This site is also available in English</p><nav class="choix" aria-label="Langue / Language"><span aria-current="true">Français</span><a href="en/" hreflang="en" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.800 12h18.400M12 2.800c3 2.700 4.200 5.700 4.200 9.200s-1.200 6.500-4.200 9.200c-3-2.700-4.200-5.700-4.200-9.200S9 5.500 12 2.800Z"/></svg>English</a></nav></div></div>
 <header><div class="in">
   <a class="logo" href="#accueil"><svg viewBox="0 0 30 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 38V15a13 13 0 0 1 26 0v23M8 38h14M15 38V14"/><path d="M15 20c0-4 2-6 5-7 0 4-2 6-5 7ZM15 26c0-4-2-6-5-7 0 4 2 6 5 7ZM15 31c0-4 2-6 5-7 0 4-2 6-5 7Z"/></svg>MADINATURE</a>
   <nav aria-label="Menu"><a href="#miels">Les miels</a><a href="#nigelle">Nigelle et soins</a><a href="#maison">La maison</a></nav>
@@ -206,6 +218,7 @@ footer .in{display:grid;gap:14px}footer .logo{color:var(--cream)}footer p{max-wi
   <p>Les usages traditionnels sont donnés à titre d’information. Ces produits ne sont pas des médicaments et ne remplacent ni un avis médical ni un traitement. Le miel ne convient pas aux enfants de moins d’un an.</p>
   <p>Photos non contractuelles ; les flacons peuvent être livrés sans étiquette. Prix en rials saoudiens, poids et volumes approximatifs.</p>
   <p>Commande sur WhatsApp : 00966 563 761 036</p>
+  <p><a href="en/" hreflang="en" lang="en">View this site in English</a></p>
 </div></footer>
 
 <script>
@@ -313,7 +326,11 @@ function start(d) {
   if (d && d.nom) $('nom').value = d.nom; if (d && d.hotel) $('hotel').value = d.hotel;
   maj();
 }
-start({});
+const VISITE = 'madinature-visite';
+let v = {}; try { v = JSON.parse(sessionStorage.getItem(VISITE)) || {}; } catch (e) {}
+for (const i of ['nom','hotel']) $(i).addEventListener('input', () => { try { sessionStorage.setItem(VISITE, JSON.stringify({nom:$('nom').value, hotel:$('hotel').value})); } catch (e) {} });
+for (const a of document.querySelectorAll('a[hreflang]')) a.addEventListener('click', () => { a.hash = location.hash; });
+start(v);
 }
 </script>
 </body>
